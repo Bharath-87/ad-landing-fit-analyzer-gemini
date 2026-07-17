@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+* { box-sizing: border-box; }
+body { color: #172033; background: #f8fafc; }
+textarea:focus, input:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 3px rgb(99 102 241 / .12); }
+.score-ring { background: conic-gradient(#4f46e5 calc(var(--score) * 1%), #e2e8f0 0); }

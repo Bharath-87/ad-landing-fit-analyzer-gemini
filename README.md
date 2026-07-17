@@ -1,90 +1,328 @@
-# Ad ? Landing Page Fit Analyzer
+# 🚀 Ad Landing Page Fit Analyzer
 
-A compact, production-minded LLM application that tests whether a landing page fulfills the promise made in an advertisement. It turns an ad and a URL into evidence-led conversion findings, prioritized fixes, and copy-ready hero rewrites.
+> **An AI-powered web application that evaluates whether a landing page truly delivers on an advertisement's promise.**
 
-## Overview
+Built using **Next.js**, **Google Gemini AI**, **TypeScript**, and **Tailwind CSS**, this application analyzes the relationship between an advertisement and its landing page, then generates an intelligent conversion optimization report with actionable recommendations.
 
-Marketers often optimize ads and pages separately. This tool evaluates the click journey: message, offer, audience, product framing, above-the-fold continuity, trust, CTA alignment, objections, and friction. Findings are grounded in extracted page content and the supplied ad rather than generic optimization advice.
+---
 
-## Architecture
+## 🌟 Project Overview
 
-```text
-Browser form (copy and/or screenshot + URL)
-  ? POST /api/analyze
-    ? safe, time-bounded page fetch + focused HTML extraction
-    ? multimodal Gemini comparison with structured JSON instruction
-    ? Zod validation
-  ? typed report UI
+Every day, businesses spend thousands of dollars on advertisements.
+
+But...
+
+👉 What happens if the landing page doesn't match what the advertisement promised?
+
+Visitors leave.
+
+Conversions drop.
+
+Advertising money gets wasted.
+
+This project solves that problem by using **Google Gemini AI** to compare an advertisement with its landing page and automatically generate a detailed conversion analysis.
+
+---
+
+# ✨ Features
+
+✅ Analyze advertisement copy
+
+✅ Upload advertisement screenshots (Vision AI)
+
+✅ Extract landing page content automatically
+
+✅ AI-powered message consistency analysis
+
+✅ Landing Page Fit Score
+
+✅ Trust Signal Analysis
+
+✅ CTA (Call-to-Action) Alignment
+
+✅ Identify conversion gaps
+
+✅ Prioritized optimization recommendations
+
+✅ AI-generated hero section rewrite
+
+✅ Responsive modern UI
+
+---
+
+# 📸 Demo
+
+> Add screenshots here before submission.
+
+### Home Page
+
+```
+Screenshot Here
 ```
 
-The application is deliberately stateless: submitted page content is fetched for a single request and no reports are persisted.
+### Analysis Result
 
-## Features
+```
+Screenshot Here
+```
 
-- Paste ad copy or upload an ad screenshot (vision-capable model)
-- Extracts focused landing-page evidence: metadata, headings, CTAs, image alt text, and main body content
-- Scores message, CTA, and trust alignment
-- Shows evidence-led strengths, gaps, conversion risks, and ordered recommendations
-- Generates copy-ready hero headline, subheading, and CTA rewrites for critical issues
-- Handles missing inputs, invalid URLs, timeouts, extraction failures, oversized images, and LLM failures gracefully
-- Rejects obvious local/private URL targets and applies a fetch timeout
+---
 
-## Tech stack
+# 🧠 How It Works
 
-- Next.js App Router, React, TypeScript
-- Tailwind CSS
-- Google Gemini API via the official @google/genai SDK (model selected by environment variable)
-- Cheerio for focused HTML parsing
-- Zod for runtime output validation
+```
+          Advertisement
+      (Text / Screenshot)
+                │
+                ▼
+       Landing Page URL
+                │
+                ▼
+────────────────────────────────────
+        Next.js Backend API
+────────────────────────────────────
+                │
+                ▼
+      Extract Landing Page
+      • Headings
+      • Paragraphs
+      • Buttons
+      • Metadata
+                │
+                ▼
+     Google Gemini AI
+        analyzes both
+                │
+                ▼
+ Structured JSON Report
+                │
+                ▼
+ Beautiful Interactive UI
+```
 
-## Setup
+---
+
+# 🎯 AI Capabilities
+
+The application uses **Google Gemini** as an intelligent marketing analyst.
+
+Instead of comparing simple keywords, Gemini understands:
+
+- Marketing intent
+- Product messaging
+- Customer promises
+- Conversion psychology
+- CTA consistency
+- Trust signals
+- Landing page relevance
+
+The AI returns a structured report instead of plain text.
+
+---
+
+# 📊 Output Includes
+
+### ⭐ Landing Page Fit Score
+
+Overall compatibility between the advertisement and landing page.
+
+---
+
+### 📄 Executive Summary
+
+Quick explanation of the analysis.
+
+---
+
+### ✅ What's Working
+
+Highlights the strengths of the landing page.
+
+---
+
+### ❌ Gaps to Close
+
+Identifies missing information and conversion blockers.
+
+---
+
+### 💡 Prioritized Recommendations
+
+Actionable suggestions to improve conversions.
+
+---
+
+### ✍ Copy-ready Hero Section
+
+AI generates:
+
+- Better headline
+- Better subheading
+- Better CTA
+
+Ready to copy directly into the landing page.
+
+---
+
+# 🛠 Tech Stack
+
+| Technology | Purpose |
+|------------|---------|
+| Next.js | Full Stack Framework |
+| React | User Interface |
+| TypeScript | Type Safety |
+| Tailwind CSS | Styling |
+| Google Gemini API | AI Analysis |
+| @google/genai | Gemini SDK |
+| Cheerio | HTML Parsing |
+| Zod | Output Validation |
+
+---
+
+# 📁 Project Structure
+
+```
+app/
+│
+├── api/
+│   └── analyze/
+│       └── route.ts
+│
+├── page.tsx
+│
+components/
+│   └── analyzer.tsx
+│
+lib/
+│   ├── extract.ts
+│   ├── prompts.ts
+│   └── types.ts
+│
+.env.example
+README.md
+```
+
+---
+
+# ⚙ Installation
+
+Clone the repository
+
+```bash
+git clone https://github.com/Bharath-87/ad-landing-fit-analyzer-gemini.git
+```
+
+Move into the project
+
+```bash
+cd ad-landing-fit-analyzer-gemini
+```
+
+Install dependencies
 
 ```bash
 npm install
+```
+
+Create environment file
+
+```bash
 copy .env.example .env.local
-# add GEMINI_API_KEY to .env.local
+```
+
+Add your Gemini API key
+
+```env
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+GEMINI_MODEL=models/gemini-flash-latest
+```
+
+Run the application
+
+```bash
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Visit
 
-## Environment variables
-
-| Variable | Required | Description |
-| --- | --- | --- |
-| `GEMINI_API_KEY` | Yes | Gemini API key, used only server-side |
-| `GEMINI_MODEL` | No | Vision-capable Gemini model; defaults to `gemini-2.5-flash` |
-| `LANDING_PAGE_TIMEOUT_MS` | No | Page-fetch timeout; defaults to `12000` |
-
-Gemini 2.5 Flash supports the screenshot workflow. The API route requests JSON output and validates every returned field, so model changes remain isolated to configuration.
-
-## Deploy to Vercel
-
-1. Push this directory to a Git repository and import it in Vercel.
-2. Set `GEMINI_API_KEY` and, optionally, `GEMINI_MODEL` in Vercel project environment variables.
-3. Deploy. No database, build-time secret, or custom server is needed.
-
-`vercel.json` caps the API route at a sensible serverless duration.
-
-## Folder structure
-
-```text
-app/                    # App Router page and API route
-components/analyzer.tsx # client form and report presentation
-lib/extract.ts          # focused page extraction and URL guardrails
-lib/prompts.ts          # system and structured user prompts
-lib/types.ts            # shared contracts and Zod schema
+```
+http://localhost:3000
 ```
 
-## Screenshots
+---
 
-_Add product screenshots here before submitting the assignment._
+# 🔐 Environment Variables
 
-## Future improvements
+| Variable | Description |
+|-----------|-------------|
+| GEMINI_API_KEY | Google Gemini API Key |
+| GEMINI_MODEL | Gemini model name |
+| LANDING_PAGE_TIMEOUT_MS | Request timeout |
 
-- A DNS/IP resolution check to harden SSRF protection beyond hostname heuristics
-- Playwright-based rendering for JavaScript-heavy pages
-- Saved analysis history and authenticated workspaces
-- PDF export and shareable reports
-- Per-section source highlights and evaluation traces
-- Automated regression fixtures for extraction and model-output contracts
+---
+
+# 🚀 Deployment
+
+Deploy easily on **Vercel**
+
+1. Push project to GitHub
+
+2. Import repository into Vercel
+
+3. Add
+
+```
+GEMINI_API_KEY
+```
+
+inside Environment Variables.
+
+Deploy.
+
+No database required.
+
+---
+
+# 💡 Future Enhancements
+
+- User Authentication
+- Report History
+- PDF Export
+- Shareable Reports
+- Playwright Rendering
+- A/B Testing Suggestions
+- AI-generated Landing Pages
+- Analytics Dashboard
+
+---
+
+# 📚 What I Learned
+
+While building this project, I gained practical experience with:
+
+- Integrating Google Gemini AI
+- Prompt Engineering
+- AI-powered Web Applications
+- Next.js API Routes
+- React State Management
+- TypeScript
+- REST APIs
+- HTML Content Extraction
+- JSON Validation using Zod
+- Error Handling
+- Environment Variables
+- Deploying AI Applications
+
+---
+
+# 👨‍💻 Author
+
+**Bharath Kusetty**
+
+GitHub
+
+https://github.com/Bharath-87
+
+---
+
+⭐ If you found this project useful, consider giving it a star!
